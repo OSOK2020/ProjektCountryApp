@@ -11,7 +11,7 @@ function App() {
     <>
       <Routes>
         <Route path="/"  element={<Home />} />
-        <Route path="/pages/MyCollection" element={<MyCollection/>}/>
+        <Route path="/min-samling" element={<MyCollection/>}/>
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>
