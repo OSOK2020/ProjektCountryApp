@@ -1,28 +1,40 @@
 import { useEffect, useState } from "react";
 
-const API_URL = "https://countries.dev/countries?fields=name,capital,population,subregion,country,flag"
+function Home() {
+
+    const [countries, setCountries] = useState(null)
+
+    useEffect(() => {
+
+        const getCountries = async () => {
 
 
-function Home () {
+            const response = await fetch("https://countries.dev/countries?fields=name,capital,population,subregion,country,flag")
+            const data = await response.json();
+            setCountries(data);
+        }
 
-const [items, setItems] = useState()
+        getCountries();
+    }, [])
 
+    return (
+        <>
+            <h1>Countries</h1>
 
-useEffect (() => {
+            {countries && countries.map((country) =>
+                <div key={country.name}>
 
-fetch("https://countries.dev/countries?fields=name,capital,population,subregion,country,flag")
+                    <img src={country.flags?.svg} alt={`Flag for ${country.name}`}></img>
 
+                    <p>Name: {country.name} </p>
+                    <p>Capital: {country.capital} </p>
+                    <p>Population: {country.population} </p>
+                    <p>Subregion: {country.subregion} </p>
 
-
-})
-
-
-
-
-
-
-
-}
-
+                </div>
+            )}
+        </>
+    )
+};
 
 export default Home;
