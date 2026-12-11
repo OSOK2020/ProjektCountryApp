@@ -1,9 +1,10 @@
-
+import SearchForm from "../components/SearchForm";
 import { useEffect, useState } from "react";
 
 
 function Home() {
   const [countries, setCountries] = useState(null);
+  const [searchInput, setSearchInput] = useState("")
 
   useEffect(() => {
     const getCountries = async () => {
@@ -21,11 +22,12 @@ function Home() {
   return (
     <>
       <h1>Countries</h1>
+      <SearchForm searchInput={searchInput} setSearchInput={setSearchInput} />
 
       {countries &&
         countries.map((country) => (
           <div key={country.name}>
-            
+
             <p>Name: {country.name}</p>
             <p>Capital: {country.capital}</p>
             <p>Population: {country.population}</p>
