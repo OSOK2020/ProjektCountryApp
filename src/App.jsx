@@ -6,7 +6,7 @@ import NotFound from './pages/NotFound'
 import MyCollection from './pages/MyCollection'
 
 function App() {
-  
+
 
   return (
     <>
