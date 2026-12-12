@@ -5,6 +5,13 @@ import { useEffect, useState } from "react";
 function Home() {
   const [countries, setCountries] = useState(null);
   const [searchInput, setSearchInput] = useState("")
+  const [searchResults, setSearchResults] = useState(null);
+
+  const handleSearch = async () => {
+    const res = await fetch(`https://countries.dev/name/${searchInput}`)
+    const data = await res.json()
+    setSearchResults(data);
+  }
 
   useEffect(() => {
     const getCountries = async () => {
@@ -22,10 +29,10 @@ function Home() {
   return (
     <>
       <h1>Countries</h1>
-      <SearchForm searchInput={searchInput} setSearchInput={setSearchInput} />
+      <SearchForm searchInput={searchInput} setSearchInput={setSearchInput} onSearch={handleSearch} />
 
-      {countries &&
-        countries.map((country) => (
+      {(searchResults || countries) &&
+        (searchResults ? searchResults : countries).map((country) => (
           <div key={country.name}>
 
             <p>Name: {country.name}</p>
