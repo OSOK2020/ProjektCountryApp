@@ -1,7 +1,6 @@
 import SearchForm from "../components/SearchForm";
 import { useEffect, useState } from "react";
-
-import {Card} from "../components/Card"
+// import {Card} from "../components/Card"
 
 function Home() {
   const [countries, setCountries] = useState(null);
@@ -43,9 +42,6 @@ function Home() {
       <SearchForm searchInput={searchInput} setSearchInput={setSearchInput} onSearch={handleSearch} />
       {error && <p>{error}</p>}
 
-      {countries &&
-        countries.map((country) => (
-          <Card key={country.name} country={country} />
       {(searchResults || countries) &&
         (searchResults ? searchResults : countries).map((country) => (
           <div key={country.name}>
