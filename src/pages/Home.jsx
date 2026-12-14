@@ -1,6 +1,7 @@
 import SearchForm from "../components/SearchForm";
 import { useEffect, useState } from "react";
 
+import {Card} from "../components/Card"
 
 function Home() {
   const [countries, setCountries] = useState(null);
@@ -26,13 +27,7 @@ function Home() {
 
       {countries &&
         countries.map((country) => (
-          <div key={country.name}>
-
-            <p>Name: {country.name}</p>
-            <p>Capital: {country.capital}</p>
-            <p>Population: {country.population}</p>
-            <p>Subregion: {country.subregion}</p>
-          </div>
+          <Card key={country.name} country={country} />
         ))}
     </>
   );
