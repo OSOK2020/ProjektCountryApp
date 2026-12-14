@@ -2,7 +2,7 @@ import "./NotesForm.css"
 
 function NotesForm() {
   return (
-    <form>
+    <form className="notesForm">
       <label htmlFor="countrySelect">Välj en av dina favoriter att lägga till en anteckning på</label>
       <select name="countrySelect" required>
         <option value="">Välj favorit</option>
