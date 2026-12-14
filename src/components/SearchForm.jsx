@@ -1,8 +1,9 @@
-export default function SearchForm({ searchInput, setSearchInput }) {
+export default function SearchForm({ searchInput, setSearchInput, onSearch }) {
 
     return (
         <form onSubmit={(event) => {
             event.preventDefault()
+            onSearch()
         }}>
             <input type="text" value={searchInput} placeholder="Skriv ett land..." onChange={(event) => setSearchInput(event.target.value)} />
         </form>
