@@ -1,3 +1,4 @@
+import NotesForm from "../components/NotesForm";
 import "./MyCollection.css";
 
 function MyCollection() {
@@ -11,7 +12,7 @@ function MyCollection() {
       <section className="formSection">
         <h2>Mina anteckningar</h2>
         <p>Här kan du lägga till anteckningar och betygsätta dina favoriter</p>
-        {/* Form component here */}
+        <NotesForm/>
       </section>
     </>
   );
