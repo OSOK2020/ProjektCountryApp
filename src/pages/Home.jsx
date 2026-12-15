@@ -32,7 +32,7 @@ function Home() {
   useEffect(() => {
     const getCountries = async () => {
       const response = await fetch(
-        "https://countries.dev/countries?fields=name,capital,population,subregion,flag,area,currencies"
+        "https://countries.dev/countries?fields=name,capital,population,subregion,flag,area,alpha3Code,currencies"
       );
 
       const data = await response.json();
