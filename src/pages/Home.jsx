@@ -10,6 +10,12 @@ function Home() {
 
   const handleSearch = async () => {
     setError("");
+
+    if (searchInput.trim() === "") {
+      setError("Please enter a country name");
+      return;
+    }
+
     const res = await fetch(`https://countries.dev/name/${searchInput}`)
 
     if (!res.ok) {
@@ -40,12 +46,12 @@ function Home() {
     <>
       <h1>Countries</h1>
       <SearchForm searchInput={searchInput} setSearchInput={setSearchInput} onSearch={handleSearch} />
-      {error && <p>{error}</p>}
+      {error && <p className="error-message">{error}</p>}
 
       {(searchResults || countries) &&
         (searchResults ? searchResults : countries).map((country) => (
           <div key={country.name}>
-            <Card country={country}/>
+            <Card country={country} />
           </div>
         ))}
     </>
