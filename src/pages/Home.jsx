@@ -1,6 +1,6 @@
 import SearchForm from "../components/SearchForm";
 import { useEffect, useState } from "react";
-// import { Card } from "../components/Card"
+import Card from "../components/Card"
 
 function Home() {
   const [countries, setCountries] = useState(null);
@@ -26,7 +26,7 @@ function Home() {
   useEffect(() => {
     const getCountries = async () => {
       const response = await fetch(
-        "https://countries.dev/countries?fields=name,capital,population,subregion,flag"
+        "https://countries.dev/countries?fields=name,capital,population,subregion,flag,area,currencies"
       );
 
       const data = await response.json();
@@ -45,11 +45,7 @@ function Home() {
       {(searchResults || countries) &&
         (searchResults ? searchResults : countries).map((country) => (
           <div key={country.name}>
-
-            <p>Name: {country.name}</p>
-            <p>Capital: {country.capital}</p>
-            <p>Population: {country.population}</p>
-            <p>Subregion: {country.subregion}</p>
+            <Card country={country} />
           </div>
         ))}
     </>

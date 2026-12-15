@@ -7,6 +7,8 @@ function Card({ country }) {
       <p>Capital: {country.capital}</p>
       <p>Population: {country.population}</p>
       <p>Subregion: {country.subregion}</p>
+      <p>Area: {country.area}</p>
+      {/* <p>Currencies: {country.currencies[0].name}</p> */}
     </div>
   );
 }
