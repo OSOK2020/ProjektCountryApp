@@ -26,7 +26,7 @@ function Home() {
   useEffect(() => {
     const getCountries = async () => {
       const response = await fetch(
-        "https://countries.dev/countries?fields=name,capital,population,subregion,flag"
+        "https://countries.dev/countries?fields=name,capital,population,subregion,flag,alpha3Code"
       );
 
       const data = await response.json();
@@ -44,7 +44,7 @@ function Home() {
 
       {(searchResults || countries) &&
         (searchResults ? searchResults : countries).map((country) => (
-          <div key={country.name}>
+          <div key={country.alpha3Code}>
 
             <p>Name: {country.name}</p>
             <p>Capital: {country.capital}</p>
