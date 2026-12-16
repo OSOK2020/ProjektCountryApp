@@ -7,8 +7,7 @@ function Header() {
     <header>
       <nav>
         <NavLink to="/">Översikt</NavLink>
-        <NavLink to="/sok">Sök</NavLink>
-        <NavLink to="/samling">Min favoriter</NavLink>
+        <NavLink to="/min-samling">Min favoriter</NavLink>
       </nav>
     </header>
   )};
