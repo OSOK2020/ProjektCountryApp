@@ -1,6 +1,6 @@
 import SearchForm from "../components/SearchForm";
 import { useEffect, useState } from "react";
-// import {Card} from "../components/Card"
+import Card from "../components/Card"
 
 function Home() {
   const [countries, setCountries] = useState(null);
@@ -10,6 +10,12 @@ function Home() {
 
   const handleSearch = async () => {
     setError("");
+
+    if (searchInput.trim() === "") {
+      setError("Please enter a country name");
+      return;
+    }
+
     const res = await fetch(`https://countries.dev/name/${searchInput}`)
 
     if (!res.ok) {
@@ -26,10 +32,11 @@ function Home() {
   useEffect(() => {
     const getCountries = async () => {
       const response = await fetch(
-        "https://countries.dev/countries?fields=name,capital,population,subregion,flag"
+        "https://countries.dev/countries?fields=name,capital,population,subregion,flags,area,alpha3Code,currencies"
       );
 
       const data = await response.json();
+    
       setCountries(data);
     };
 
@@ -40,16 +47,12 @@ function Home() {
     <>
       <h1>Countries</h1>
       <SearchForm searchInput={searchInput} setSearchInput={setSearchInput} onSearch={handleSearch} />
-      {error && <p>{error}</p>}
+      {error && <p className="error-message">{error}</p>}
 
       {(searchResults || countries) &&
         (searchResults ? searchResults : countries).map((country) => (
-          <div key={country.name}>
-
-            <p>Name: {country.name}</p>
-            <p>Capital: {country.capital}</p>
-            <p>Population: {country.population}</p>
-            <p>Subregion: {country.subregion}</p>
+          <div key={country.alpha3Code}>
+            <Card country={country} />
           </div>
         ))}
     </>
