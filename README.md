@@ -1,34 +1,39 @@
--Roller:
-Roll 1 (Översikt) - Max
-Roll 2 (Detaljvy) - Odia
-Roll 3 (Sök) - Alexander
-Roll 4 (Min samling) - Albin
+Roles:
+- Roll 1 - Max (Översikt)
+- Roll 2 - Odia (Detaljvy)
+- Roll 3 - Alexander (Sök)
+- Roll 4 - Albin (Min samling)
 
--API: Länder
+---------------------------------------------------------------------------------------
 
--Card-props: capital, population, subregion, country name och image(flag).
+API / Web application structure:
+- API: Länder
 
--Favoriter: Props ersätts med FavouritesContext.
+- Card-props: capital, population, subregion, country name och image(flag).
 
--Standups each weekday 3pm.
+- Favoriter: Props ersätts med FavouritesContext.
+
+- Standups each weekday 15:00.
 
     - We are only merging to main during standups.
     - We are only working directly in main during standups.
 
--Sprint 1:
-    -Week 1:
+---------------------------------------------------------------------------------------
+
+- Sprint 1:
+    - Week 1:
 
         All:
         - Directory Hierarchy:
-            - Components, Pages, 
+        - Components, Pages, 
         - All Pages including the navigation page and error page
         - Routing for all pages done
         - Start with each component for each respecitve role
         - Work with the Trello DashBoard
         - Review back-log and support each others work with reviews during standups
 
--Sprint 2:
-    -Week 2:
+- Sprint 2:
+    - Week 2:
         - Continue with Standups and reviewing each others work
         - Finalize each component for each respective role
         - All Trello-cards in done
