@@ -3,9 +3,9 @@ import { FavoritesContext } from "../context/FavoritesContext";
 import { useContext } from "react";
 
 function NotesForm() {
-  function saveNotes() {
-    const { favorites } = useContext(FavoritesContext);
+  const { favorites } = useContext(FavoritesContext);
 
+  function saveNotes() {
     const toSave = {
       country: document.getElementById("countryselect").value,
       notes: document.getElementById("notes").value,
@@ -14,6 +14,8 @@ function NotesForm() {
 
     localStorage.setItem("notes", JSON.stringify(toSave));
   }
+
+  console.log(favorites);
 
   return (
     <form
@@ -28,9 +30,11 @@ function NotesForm() {
       <select name="countrySelect" id="countrySelect" required>
         <option value="">Välj favorit</option>
         {favorites.map((favorite, i) => {
-          <option key={i} value={favorite}>
-            {favorite}
-          </option>;
+          return (
+            <option key={i} value={favorite}>
+              {favorite}
+            </option>
+          );
         })}
       </select>
       <input
