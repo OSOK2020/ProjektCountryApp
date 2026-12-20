@@ -1,17 +1,27 @@
 import "./NotesForm.css";
 
 function NotesForm() {
+  function saveNotes() {
+    const toSave = {
+      country: document.getElementById("countryselect").value,
+      notes: document.getElementById("notes").value,
+      score: document.getElementById("score").value,
+    };
+
+    localStorage.setItem("notes", JSON.stringify(toSave));
+  }
+
   return (
     <form
       className="notesForm"
       onSubmit={(e) => {
-        e.preventDefault();
+        (e.preventDefault(), saveNotes());
       }}
     >
       <label htmlFor="countrySelect">
         Välj en av dina favoriter att lägga till en anteckning på
       </label>
-      <select name="countrySelect" required>
+      <select name="countrySelect" id="countrySelect" required>
         <option value="">Välj favorit</option>
       </select>
       <input
