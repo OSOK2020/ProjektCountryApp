@@ -1,13 +1,16 @@
-
-
+import { useContext } from "react";
+import { FavoritesContext } from "../context/FavoritesContext";
 import { NavLink } from "react-router-dom";
 
 function Header() {
+
+  const { favorites } = useContext(FavoritesContext);
+  
   return (
     <header>
       <nav>
         <NavLink to="/">Översikt</NavLink>
-        <NavLink to="/min-samling">Min favoriter</NavLink>
+        <NavLink to="/min-samling">Min favoriter ({favorites.length})</NavLink>
       </nav>
     </header>
   )};

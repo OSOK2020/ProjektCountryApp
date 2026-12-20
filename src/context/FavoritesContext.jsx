@@ -1,9 +1,13 @@
-import { createContext, useState } from "react";
+import { createContext, useState, useEffect} from "react";
 export const FavoritesContext = createContext(null);
 
 function FavoritesProvider ({ children }){
     
-    const [favorites, setFavorites] = useState([]);
+    const [favorites, setFavorites] = useState(() => {
+        const saved = localStorage.getItem("favorites");
+
+        return saved ? JSON.parse(saved) : [];
+    });
 
     function addFavorite (id) {
         if (favorites.includes(id)) return;
@@ -18,6 +22,13 @@ function FavoritesProvider ({ children }){
     function isFavorite (id) {
         return favorites.includes(id);
     };
+
+    useEffect(() => {
+        localStorage.setItem(
+            "favorites",
+            JSON.stringify(favorites)
+        );
+    }, [favorites]);
 
     const value = {
         favorites,
