@@ -36,9 +36,9 @@ function NotesForm() {
         type="number"
         name="score"
         id="score"
-        max={10}
+        max={5}
         min={1}
-        placeholder="?/10"
+        placeholder="?/5"
       />
       <button type="submit">Spara</button>
     </form>
