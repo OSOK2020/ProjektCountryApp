@@ -1,8 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext } from "react";
 import NotesForm from "../components/NotesForm";
 import "./MyCollection.css";
+import { FavoritesContext } from "../context/FavoritesContext";
 
 function MyCollection() {
+  const { removeFavorite, isFavorite } =
+    useContext(FavoritesContext);
+
   const [savedNotes, setSavedNotes] = useState([]);
 
   useEffect(() => {
@@ -10,7 +14,6 @@ function MyCollection() {
 
     if (storedNotes) {
       const parsedNotes = JSON.parse(storedNotes);
-      
     }
   }, [savedNotes]);
 

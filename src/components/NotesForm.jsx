@@ -1,7 +1,11 @@
 import "./NotesForm.css";
+import { FavoritesContext } from "../context/FavoritesContext";
+import { useContext } from "react";
 
 function NotesForm() {
   function saveNotes() {
+    const { favorites } = useContext(FavoritesContext);
+
     const toSave = {
       country: document.getElementById("countryselect").value,
       notes: document.getElementById("notes").value,
@@ -23,6 +27,11 @@ function NotesForm() {
       </label>
       <select name="countrySelect" id="countrySelect" required>
         <option value="">Välj favorit</option>
+        {favorites.map((favorite, i) => {
+          <option key={i} value={favorite}>
+            {favorite}
+          </option>;
+        })}
       </select>
       <input
         type="text"
