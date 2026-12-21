@@ -8,6 +8,7 @@ function MyCollection() {
   const { removeFavorite, favorites } = useContext(FavoritesContext);
   const [countries, setCountries] = useState([]);
   const [favesToRender, setFavesToRender] = useState([]);
+  const [savedNotes, setSavedNotes] = useState(null);
 
   useEffect(() => {
     const getCountries = async () => {
@@ -39,6 +40,27 @@ function MyCollection() {
     }
   }
 
+  function updateNotes(countryId, notes) {
+    setSavedNotes((note) => ({
+      ...note,
+      [countryId]: notes,
+    }));
+  }
+
+  useEffect(() => {
+    const notes = {};
+
+    favorites.forEach((favorite) => {
+      const storedNotes = localStorage.getItem(`notesFor${favorite}`);
+
+      if (storedNotes) {
+        notes[favorite] = JSON.parse(storedNotes);
+      }
+    });
+
+    setSavedNotes(notes);
+  }, [favorites]);
+
   return (
     <>
       <section className="favsDisplay">
@@ -46,8 +68,9 @@ function MyCollection() {
         <h2>Mina favoriter</h2>
         <article className="cardsContainer">
           {favesToRender.length > 0 ? (
-            favesToRender.map((fave, i) => {
-              const notes = getNotes(fave.alpha3Code);
+            favesToRender.map((fave) => {
+              const notes =
+                savedNotes[fave.alpha3Code] || getNotes(fave.alpha3Code);
 
               return (
                 <div className="faveCard" key={fave.alpha3Code}>
@@ -75,7 +98,7 @@ function MyCollection() {
       <section className="formSection">
         <h2>Mina anteckningar</h2>
         <p>Här kan du lägga till anteckningar och betygsätta dina favoriter</p>
-        <NotesForm />
+        <NotesForm onSave={updateNotes} />
       </section>
     </>
   );

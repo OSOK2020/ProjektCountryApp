@@ -2,7 +2,7 @@ import "./NotesForm.css";
 import { FavoritesContext } from "../context/FavoritesContext";
 import { useContext } from "react";
 
-function NotesForm() {
+function NotesForm({ onSave }) {
   const { favorites } = useContext(FavoritesContext);
 
   function saveNotes() {
@@ -12,11 +12,9 @@ function NotesForm() {
       score: document.getElementById("score").value,
     };
 
-    localStorage.setItem(
-      `notesFor${document.getElementById("countrySelect").value}`,
-      JSON.stringify(toSave),
-    );
+    localStorage.setItem(`notesFor${toSave.country}`, JSON.stringify(toSave));
 
+    onSave(toSave.country, toSave);
     resetFields();
   }
 
