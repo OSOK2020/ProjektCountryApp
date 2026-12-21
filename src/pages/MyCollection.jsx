@@ -6,7 +6,6 @@ import "./MyCollection.css";
 
 function MyCollection() {
   const { removeFavorite, favorites } = useContext(FavoritesContext);
-
   const [countries, setCountries] = useState([]);
   const [favesToRender, setFavesToRender] = useState([]);
 
