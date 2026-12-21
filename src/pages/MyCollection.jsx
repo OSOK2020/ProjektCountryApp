@@ -49,8 +49,18 @@ function MyCollection() {
         <h2>Mina favoriter</h2>
         {favesToRender.length > 0 ? (
           favesToRender.map((fave, i) => {
-            console.log(favesToRender, "now rendering", fave);
-            return <Card key={i} country={fave} />;
+            return (
+              <div>
+                <Card key={i} country={fave} />{" "}
+                <button
+                  onClick={() => {
+                    removeFavorite(fave.alpha3Code);
+                  }}
+                >
+                  Ta bort
+                </button>
+              </div>
+            );
           })
         ) : (
           <p>Inga favoriter ännu, markera några på huvudsidan!</p>
