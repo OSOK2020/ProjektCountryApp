@@ -15,8 +15,6 @@ function NotesForm() {
     localStorage.setItem("notes", JSON.stringify(toSave));
   }
 
-  console.log(favorites);
-
   return (
     <form
       className="notesForm"
