@@ -1,0 +1,25 @@
+header {
+  background-color: #222;
+  padding: 20px;
+}
+
+header nav {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+header nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+header nav a:hover {
+  color: lightblue;
+}
+
+header nav a.active {
+  color: rgb(9, 151, 240);
+  font-weight: bold;
+}
