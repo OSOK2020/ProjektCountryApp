@@ -1,0 +1,10 @@
+.notesForm {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 1rem;
+    padding: 2rem;
+    background-color:cadetblue;
+    border-radius: 5rem;
+}

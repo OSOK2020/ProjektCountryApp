@@ -1,6 +1,19 @@
+import { useEffect, useState } from "react";
+import NotesForm from "../components/NotesForm";
 import "./MyCollection.css";
 
 function MyCollection() {
+  const [savedNotes, setSavedNotes] = useState([]);
+
+  useEffect(() => {
+    const storedNotes = localStorage.getItem("notes");
+
+    if (storedNotes) {
+      const parsedNotes = JSON.parse(storedNotes);
+      
+    }
+  }, [savedNotes]);
+
   return (
     <>
       <section className="favsDisplay">
@@ -11,7 +24,7 @@ function MyCollection() {
       <section className="formSection">
         <h2>Mina anteckningar</h2>
         <p>Här kan du lägga till anteckningar och betygsätta dina favoriter</p>
-        {/* Form component here */}
+        <NotesForm />
       </section>
     </>
   );
