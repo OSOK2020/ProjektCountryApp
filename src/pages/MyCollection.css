@@ -5,9 +5,39 @@
   align-items: center;
 }
 
+.cardsContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.faveCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 2rem;
+  border-radius: 1rem;
+  gap: 1rem;
+  background-color: cadetblue;
+  width: 20rem;
+  height: 30rem;
+}
+
+.faveCard img {
+  max-height: 10rem;
+}
+
 .formSection {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+}
+
+.notes {
+  background-color: palevioletred;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
 }

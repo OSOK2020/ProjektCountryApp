@@ -1,14 +1,27 @@
 import "./NotesForm.css";
+import { FavoritesContext } from "../context/FavoritesContext";
+import { useContext } from "react";
 
-function NotesForm() {
+function NotesForm({ onSave }) {
+  const { favorites } = useContext(FavoritesContext);
+
   function saveNotes() {
     const toSave = {
-      country: document.getElementById("countryselect").value,
+      country: document.getElementById("countrySelect").value,
       notes: document.getElementById("notes").value,
       score: document.getElementById("score").value,
     };
 
-    localStorage.setItem("notes", JSON.stringify(toSave));
+    localStorage.setItem(`notesFor${toSave.country}`, JSON.stringify(toSave));
+
+    onSave(toSave.country, toSave);
+    resetFields();
+  }
+
+  function resetFields() {
+    document.getElementById("countrySelect").value = "";
+    document.getElementById("notes").value = "";
+    document.getElementById("score").value = "";
   }
 
   return (
@@ -23,6 +36,13 @@ function NotesForm() {
       </label>
       <select name="countrySelect" id="countrySelect" required>
         <option value="">Välj favorit</option>
+        {favorites.map((favorite, i) => {
+          return (
+            <option key={i} value={favorite}>
+              {favorite}
+            </option>
+          );
+        })}
       </select>
       <input
         type="text"
