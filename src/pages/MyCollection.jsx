@@ -1,13 +1,15 @@
 import { useEffect, useState, useContext } from "react";
-import NotesForm from "../components/NotesForm";
-import "./MyCollection.css";
 import { FavoritesContext } from "../context/FavoritesContext";
+import NotesForm from "../components/NotesForm";
+import Card from "../components/Card";
+import "./MyCollection.css";
 
 function MyCollection() {
-  const { removeFavorite, isFavorite } =
-    useContext(FavoritesContext);
+  const { removeFavorite, favorites } = useContext(FavoritesContext);
 
   const [savedNotes, setSavedNotes] = useState([]);
+  const [countries, setCountries] = useState([]);
+  const [favesToRender, setFavesToRender] = useState([]);
 
   useEffect(() => {
     const storedNotes = localStorage.getItem("notes");
@@ -17,12 +19,42 @@ function MyCollection() {
     }
   }, [savedNotes]);
 
+  useEffect(() => {
+    const getCountries = async () => {
+      const response = await fetch(
+        "https://countries.dev/countries?fields=name,capital,population,subregion,flags,area,alpha3Code,currencies",
+      );
+
+      const data = await response.json();
+      setCountries(data);
+    };
+    getCountries();
+  }, []);
+
+  useEffect(() => {
+    const findFavorites = async () => {
+      const matchingFavorites = countries.filter((country) =>
+        favorites.includes(country.alpha3Code),
+      );
+
+      setFavesToRender(matchingFavorites);
+    };
+    findFavorites();
+  }, [countries, favorites]);
+
   return (
     <>
       <section className="favsDisplay">
         <h1>Min samling</h1>
         <h2>Mina favoriter</h2>
-        <p>Inga favoriter ännu, markera några på huvudsidan!</p>
+        {favesToRender.length > 0 ? (
+          favesToRender.map((fave, i) => {
+            console.log(favesToRender, "now rendering", fave);
+            return <Card key={i} country={fave} />;
+          })
+        ) : (
+          <p>Inga favoriter ännu, markera några på huvudsidan!</p>
+        )}
       </section>
       <section className="formSection">
         <h2>Mina anteckningar</h2>
