@@ -36,7 +36,6 @@ function MyCollection() {
       const matchingFavorites = countries.filter((country) =>
         favorites.includes(country.alpha3Code),
       );
-
       setFavesToRender(matchingFavorites);
     };
     findFavorites();
@@ -47,24 +46,26 @@ function MyCollection() {
       <section className="favsDisplay">
         <h1>Min samling</h1>
         <h2>Mina favoriter</h2>
-        {favesToRender.length > 0 ? (
-          favesToRender.map((fave, i) => {
-            return (
-              <div>
-                <Card key={i} country={fave} />{" "}
-                <button
-                  onClick={() => {
-                    removeFavorite(fave.alpha3Code);
-                  }}
-                >
-                  Ta bort
-                </button>
-              </div>
-            );
-          })
-        ) : (
-          <p>Inga favoriter ännu, markera några på huvudsidan!</p>
-        )}
+        <article className="cardsContainer">
+          {favesToRender.length > 0 ? (
+            favesToRender.map((fave, i) => {
+              return (
+                <div className="faveCard">
+                  <Card key={i} country={fave} />
+                  <button
+                    onClick={() => {
+                      removeFavorite(fave.alpha3Code);
+                    }}
+                  >
+                    Ta bort
+                  </button>
+                </div>
+              );
+            })
+          ) : (
+            <p>Inga favoriter ännu, markera några på huvudsidan!</p>
+          )}
+        </article>
       </section>
       <section className="formSection">
         <h2>Mina anteckningar</h2>

@@ -5,6 +5,23 @@
   align-items: center;
 }
 
+.cardsContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.faveCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 2rem;
+  border-radius: 1rem;
+  background-color: chartreuse;
+}
+
 .formSection {
   display: flex;
   flex-direction: column;
