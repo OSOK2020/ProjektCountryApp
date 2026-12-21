@@ -19,7 +19,8 @@
   align-items: center;
   padding: 2rem;
   border-radius: 1rem;
-  background-color: chartreuse;
+  gap: 1rem;
+  background-color: cadetblue;
 }
 
 .formSection {
@@ -27,4 +28,10 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
+}
+
+.notes {
+  background-color: palevioletred;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
 }

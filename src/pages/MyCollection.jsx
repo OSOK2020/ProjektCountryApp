@@ -12,14 +12,6 @@ function MyCollection() {
   const [favesToRender, setFavesToRender] = useState([]);
 
   useEffect(() => {
-    const storedNotes = localStorage.getItem("notes");
-
-    if (storedNotes) {
-      const parsedNotes = JSON.parse(storedNotes);
-    }
-  }, [savedNotes]);
-
-  useEffect(() => {
     const getCountries = async () => {
       const response = await fetch(
         "https://countries.dev/countries?fields=name,capital,population,subregion,flags,area,alpha3Code,currencies",
@@ -41,6 +33,14 @@ function MyCollection() {
     findFavorites();
   }, [countries, favorites]);
 
+  function getNotes(countryId) {
+    const storedNotes = localStorage.getItem(`notesFor${countryId}`);
+
+    if (storedNotes) {
+      return JSON.parse(storedNotes);
+    }
+  }
+
   return (
     <>
       <section className="favsDisplay">
@@ -49,14 +49,21 @@ function MyCollection() {
         <article className="cardsContainer">
           {favesToRender.length > 0 ? (
             favesToRender.map((fave, i) => {
+              const notes = getNotes(fave.alpha3Code);
+
               return (
-                <div className="faveCard">
-                  <Card key={i} country={fave} />
-                  <button
-                    onClick={() => {
-                      removeFavorite(fave.alpha3Code);
-                    }}
-                  >
+                <div className="faveCard" key={fave.alpha3Code}>
+                  <Card country={fave} />
+
+                  {notes && (
+                    <div className="notes">
+                      <h3>Mina anteckningar</h3>
+                      <p>{notes.notes}</p>
+                      <p>Betyg: {notes.score}/5</p>
+                    </div>
+                  )}
+
+                  <button onClick={() => removeFavorite(fave.alpha3Code)}>
                     Ta bort
                   </button>
                 </div>

@@ -7,12 +7,15 @@ function NotesForm() {
 
   function saveNotes() {
     const toSave = {
-      country: document.getElementById("countryselect").value,
+      country: document.getElementById("countrySelect").value,
       notes: document.getElementById("notes").value,
       score: document.getElementById("score").value,
     };
 
-    localStorage.setItem("notes", JSON.stringify(toSave));
+    localStorage.setItem(
+      `notesFor${document.getElementById("countrySelect").value}`,
+      JSON.stringify(toSave),
+    );
   }
 
   return (
