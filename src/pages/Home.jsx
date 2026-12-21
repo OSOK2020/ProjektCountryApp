@@ -46,8 +46,7 @@ function Home() {
   return (
     <main className="home">
       <section className="home-hero">
-        <h1>Explore the world</h1>
-        <p>Discover countries from around the world.</p>
+        <h1>Countries</h1>
 
         <SearchForm
           searchInput={searchInput}
@@ -58,13 +57,13 @@ function Home() {
         {error && <p className="error-message">{error}</p>}
       </section>
 
-      <section className="countries-section">
-        <div className="countries-grid">
-          {(searchResults || countries) &&
-            (searchResults || countries).map((country) => (
-              <Card key={country.alpha3Code} country={country} />
-            ))}
-        </div>
+      <section className="countries-grid">
+        {(searchResults || countries) &&
+          (searchResults ? searchResults : countries).map((country) => (
+            <div key={country.alpha3Code}>
+              <Card country={country} />
+            </div>
+          ))}
       </section>
     </main>
   );
