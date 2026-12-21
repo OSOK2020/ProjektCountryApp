@@ -16,6 +16,14 @@ function NotesForm() {
       `notesFor${document.getElementById("countrySelect").value}`,
       JSON.stringify(toSave),
     );
+
+    resetFields();
+  }
+
+  function resetFields() {
+    document.getElementById("countrySelect").value = "";
+    document.getElementById("notes").value = "";
+    document.getElementById("score").value = "";
   }
 
   return (
