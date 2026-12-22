@@ -84,8 +84,11 @@ function MyCollection() {
                     </div>
                   )}
 
-                  <button onClick={() => removeFavorite(fave.alpha3Code)}>
-                    Ta bort
+                  <button
+                    className="collectionRemoveBtn"
+                    onClick={() => removeFavorite(fave.alpha3Code)}
+                  >
+                    Ta bort från favoriter
                   </button>
                 </div>
               );

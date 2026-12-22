@@ -34,7 +34,7 @@ function NotesForm({ onSave }) {
       <label htmlFor="countrySelect">
         Välj en av dina favoriter att lägga till en anteckning på
       </label>
-      <select name="countrySelect" id="countrySelect" required>
+      <select className="formSelect" name="countrySelect" id="countrySelect" required>
         <option value="">Välj favorit</option>
         {favorites.map((favorite, i) => {
           return (
@@ -46,21 +46,23 @@ function NotesForm({ onSave }) {
       </select>
       <input
         type="text"
+        className="commentInput"
         name="notes"
         id="notes"
         required
         placeholder="Dina anteckningar..."
       />
-      <label htmlFor="score">Ditt betyg</label>
+      <label htmlFor="score">Ditt betyg:</label>
       <input
         type="number"
+        className="commentInput"
         name="score"
         id="score"
         max={5}
         min={1}
         placeholder="?/5"
       />
-      <button type="submit">Spara</button>
+      <button className="saveBtn" type="submit">Spara</button>
     </form>
   );
 }

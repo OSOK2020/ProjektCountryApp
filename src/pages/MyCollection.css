@@ -38,6 +38,13 @@
 
 .notes {
   background-color: palevioletred;
+  color: white;
   padding: 0.5rem;
   border-radius: 0.5rem;
+}
+
+.collectionRemoveBtn {
+  padding: 1rem;
+  font-size: 1rem;
+  border-radius: 1rem;
 }
