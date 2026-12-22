@@ -1,17 +1,25 @@
+A web application using React that allows users to explore different countries and learn more about them.
+
+The application fetches country data from an external API and displays information such as the country's name, flag, capital, population, and geographical details.
+
+Users can click on a country to view more detailed information and also save countries to their favorites.
+
+We divided the project into different responsibilities among the team members.
+
 Roles:
-- Roll 1 - Max (Översikt)
-- Roll 2 - Odia (Detaljvy)
-- Roll 3 - Alexander (Sök)
-- Roll 4 - Albin (Min samling)
+- Roll 1 - Max (Overview)
+- Roll 2 - Odia (Detailview)
+- Roll 3 - Alexander (Search)
+- Roll 4 - Albin (My collection)
 
 ---------------------------------------------------------------------------------------
 
 API / Web application structure:
-- API: Länder
+- API: Countries
 
 - Card-props: capital, population, subregion, country name och image(flag).
 
-- Favoriter: Props ersätts med FavouritesContext.
+- Favorites: Props was replaced with FavouritesContext.
 
 - Standups each weekday 15:00.
 
