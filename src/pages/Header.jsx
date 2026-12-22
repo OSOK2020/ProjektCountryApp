@@ -11,7 +11,7 @@ function Header() {
     <header>
       <nav>
         <NavLink to="/">Översikt</NavLink>
-        <NavLink to="/min-samling">Min favoriter ({favorites.length})</NavLink>
+        <NavLink to="/min-samling">Mina favoriter ({favorites.length})</NavLink>
       </nav>
     </header>
   )};
